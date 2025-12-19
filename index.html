@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Oltin baliqchalar o‘yini</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: #002233;
+    color: white;
+}
+
+/* SCORE */
+#scoreboard {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    background: rgba(0,0,0,0.6);
+    padding: 10px;
+    z-index: 10;
+    font-size: 20px;
+}
+
+/* PLAY AREA */
+#game {
+    position: absolute;
+    top: 50px;
+    width: 100%;
+    height: calc(100vh - 50px);
+}
+
+/* HALF SCREENS */
+.side {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+}
+
+#left {
+    left: 0;
+    border-right: 3px dashed rgba(255,255,255,0.3);
+}
+
+#right {
+    right: 0;
+}
+
+/* FISH */
+.fish {
+    position: absolute;
+    font-size: 70px;
+    cursor: pointer;
+    user-select: none;
+    animation: swim 10s linear forwards;
+}
+
+@keyframes swim {
+    from { transform: translateX(-100px); }
+    to { transform: translateX(110vw); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="scoreboard">
+    <div>🐠 1-jamoa (OLTIN): <span id="score1">0</span></div>
+    <div>🐟 2-jamoa (KUMUSH): <span id="score2">0</span></div>
+</div>
+
+<div id="game">
+    <div id="left" class="side"></div>
+    <div id="right" class="side"></div>
+</div>
+
+<script>
+let score1 = 0;
+let score2 = 0;
+
+function createFish() {
+    const fish = document.createElement("div");
+    const isGold = Math.random() < 0.5;
+    const side = Math.random() < 0.5 ? "left" : "right";
+
+    fish.className = "fish";
+    fish.textContent = isGold ? "🐠" : "🐟";
+
+    const area = document.getElementById(side);
+    fish.style.top = Math.random() * (area.clientHeight - 100) + "px";
+    fish.style.left = Math.random() * (area.clientWidth - 100) + "px";
+
+    function hit() {
+        if (!fish.parentNode) return;
+
+        if (side === "left") {
+            if (isGold) score1++; else score1--;
+            document.getElementById("score1").textContent = score1;
+        } else {
+            if (!isGold) score2++; else score2--;
+            document.getElementById("score2").textContent = score2;
+        }
+
+        fish.remove();
+    }
+
+    fish.addEventListener("click", hit);
+    fish.addEventListener("touchstart", hit);
+
+    area.appendChild(fish);
+
+    setTimeout(() => {
+        if (fish.parentNode) fish.remove();
+    }, 10000);
+}
+
+/* Baliqlar chiqish tezligi */
+setInterval(createFish, 1200);
+</script>
+
+</body>
+                                                         </html>
